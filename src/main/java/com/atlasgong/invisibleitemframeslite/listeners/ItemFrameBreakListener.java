@@ -53,8 +53,9 @@ public class ItemFrameBreakListener implements Listener {
         invisFrame.remove();
 
         // drop the item inside the frame if there was one
-        if (!invisFrame.getItem().getType().isAir()) {
-            dropItem(loc, invisFrame.getItem());
+        ItemStack containedItem = invisFrame.getItem();
+        if (!containedItem.getType().isAir()) {
+            dropItem(loc, containedItem);
         }
 
         // simulate item frame dropping
