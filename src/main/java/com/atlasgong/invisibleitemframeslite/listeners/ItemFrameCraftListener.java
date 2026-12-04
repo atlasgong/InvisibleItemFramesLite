@@ -33,18 +33,16 @@ public class ItemFrameCraftListener implements Listener {
      */
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPrepareItemCraft(PrepareItemCraftEvent event) {
-        // check if crafted result is our invisible item frame
-        if (!Utils.isInvisibleItemFrame(event.getInventory().getResult(), isInvisibleKey)) {
-            return;
-        }
+        if (!(event.getRecipe() instanceof ShapedRecipe)) return;
+
+        var inventory = event.getInventory();
+        if (!Utils.isInvisibleItemFrame(inventory.getResult(), isInvisibleKey)) return;
 
         // disallow recursive crafting with invisible item frames
-        if (event.getRecipe() instanceof ShapedRecipe) {
-            for (ItemStack is : event.getInventory().getMatrix()) {
-                if (Utils.isInvisibleItemFrame(is, isInvisibleKey)) {
-                    event.getInventory().setResult(new ItemStack(Material.AIR));
-                    return;
-                }
+        for (ItemStack is : inventory.getMatrix()) {
+            if (Utils.isInvisibleItemFrame(is, isInvisibleKey)) {
+                inventory.setResult(new ItemStack(Material.AIR));
+                return;
             }
         }
     }

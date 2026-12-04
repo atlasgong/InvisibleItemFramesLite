@@ -2,6 +2,7 @@ package com.atlasgong.invisibleitemframeslite.listeners;
 
 import com.atlasgong.invisibleitemframeslite.Utils;
 import io.papermc.paper.event.player.PlayerItemFrameChangeEvent;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -33,6 +34,10 @@ public class ItemFrameInteractionListener implements Listener {
      */
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onItemFrameChange(PlayerItemFrameChangeEvent e) {
+        if (e.getAction() == PlayerItemFrameChangeEvent.ItemFrameChangeAction.ROTATE && e.getPlayer().isSneaking()) {
+            return;
+        }
+
         ItemFrame frame = e.getItemFrame();
         if (!Utils.isInvisibleItemFrame(frame, isInvisibleKey)) {
             return;
@@ -43,11 +48,13 @@ public class ItemFrameInteractionListener implements Listener {
             case REMOVE -> frame.setVisible(true);
             case ROTATE -> { // pass-through logic
                 Player p = e.getPlayer();
-                if (p.isSneaking()) return; // allow rotations when player sneaking
-
-                BlockFace attachedFace = e.getItemFrame().getAttachedFace();
-                Block mount = e.getItemFrame().getLocation().getBlock().getRelative(attachedFace);
-                if (mount.getState() instanceof Container container) {
+                BlockFace attachedFace = frame.getAttachedFace();
+                Location loc = frame.getLocation();
+                Block mount = loc.getWorld().getBlockAt(
+                        loc.getBlockX() + attachedFace.getModX(),
+                        loc.getBlockY() + attachedFace.getModY(),
+                        loc.getBlockZ() + attachedFace.getModZ());
+                if (mount.getState(false) instanceof Container container) {
                     e.setCancelled(true);
                     p.openInventory(container.getInventory());
                 }
