@@ -4,7 +4,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Arrays;
@@ -24,10 +23,7 @@ public class Utils {
      * @return true if the item is non-null, has metadata, and carries the invisibility marker; false otherwise
      */
     public static boolean isInvisibleItemFrame(ItemStack item, NamespacedKey isInvisibleKey) {
-        if (item == null) return false;
-        ItemMeta meta = item.getItemMeta();
-        if (meta == null) return false;
-        return meta.getPersistentDataContainer().has(isInvisibleKey, PersistentDataType.BYTE);
+        return item != null && item.getPersistentDataContainer().has(isInvisibleKey, PersistentDataType.BYTE);
     }
 
     /**
