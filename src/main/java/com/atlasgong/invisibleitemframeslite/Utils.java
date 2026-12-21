@@ -20,7 +20,7 @@ public class Utils {
      *
      * @param item           the ItemStack to test; may be null
      * @param isInvisibleKey the NamespacedKey used to mark invisibility in its PersistentDataContainer
-     * @return true if the item is non-null, has metadata, and carries the invisibility marker; false otherwise
+     * @return true if the item is non-null and carries the invisibility marker; false otherwise
      */
     public static boolean isInvisibleItemFrame(ItemStack item, NamespacedKey isInvisibleKey) {
         return item != null && item.getPersistentDataContainer().has(isInvisibleKey, PersistentDataType.BYTE);
