@@ -1,7 +1,7 @@
 name: InvisibleItemFramesLite
 version: ${project.version}
 main: com.atlasgong.invisibleitemframeslite.InvisibleItemFramesLite
-api-version: '26.3'
+api-version: '26.4'
 description: Brings invisible item frames to your server.
 author: atlasgong
 contributors: [ Tiffnix ]

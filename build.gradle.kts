@@ -15,7 +15,7 @@ dependencies {
     implementation(libs.bstats.bukkit)
     compileOnly(libs.paper.api)
 
-    testImplementation(libs.paper.api)
+    testImplementation(libs.paper.api.test)
     testImplementation(libs.mockbukkit)
     testImplementation(enforcedPlatform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)

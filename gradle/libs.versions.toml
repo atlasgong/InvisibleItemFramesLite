@@ -1,12 +1,13 @@
 [versions]
-# Match the Paper API build used by MockBukkit.
-paper = "26.3.build.200-stable"
+paper = "26.4.1.build.81-alpha"
+paper-test = "26.3.build.277-stable" # match the Paper API build used by MockBukkit
 bstats = "3.2.1"
 junit = "6.1.3"
-mockbukkit = "4.124.0"
+mockbukkit = "4.134.1"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+paper-api-test = { module = "io.papermc.paper:paper-api", version.ref = "paper-test" }
 bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }

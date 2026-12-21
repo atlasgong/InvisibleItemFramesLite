@@ -26,7 +26,7 @@ This recipe can be configured in [config.yml](https://github.com/atlasgong/Invis
 - Container pass-through allows interacting with containers behind frames (sneak to rotate items instead)
 - Configurable crafting recipes and plugin behavior
 - No commands or permissions
-- Supports Paper 26.3+
+- Supports Paper 26.4+
 
 ## Installation
 
